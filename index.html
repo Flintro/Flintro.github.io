@@ -203,11 +203,13 @@ a:focus-visible, button:focus-visible {
   text-wrap: balance;
   transition: color .2s ease;
 }
-.paper.open .paper-title { color: var(--accent); }
+/* The row's own targets (title, abstract toggle) light up on hover or while open,
+   but go quiet while another link in the row (co-author, CEGA, SSRN, proposal) is hovered */
+.paper.open:not(:has(.paper-meta a:hover)) .paper-title { color: var(--accent); }
 @media (hover: hover) {
   .paper.live:hover::before { transform: scaleX(1); }
-  .paper.live:hover .paper-title,
-  .paper.live:hover .abs-toggle { color: var(--accent); }
+  .paper.live:hover:not(:has(.paper-meta a:hover)) .paper-title { color: var(--accent); }
+  .paper.live:hover:not(:has(a:hover)) .abs-toggle { color: var(--accent); }
 }
 .paper-meta {
   margin: .35rem 0 0;
@@ -252,7 +254,7 @@ a:focus-visible, button:focus-visible {
   transition: transform .35s var(--ease);
 }
 .abs-toggle .pm::after { transform: rotate(90deg); }
-.paper.open .abs-toggle { color: var(--accent); }
+.paper.open:not(:has(a:hover)) .abs-toggle { color: var(--accent); }
 .paper.open .abs-toggle .pm::after { transform: rotate(0deg); }
 html:not(.js) .abs-toggle { display: none; }
 .abstract {
@@ -409,16 +411,21 @@ footer {
   if (fine.matches && img.decode) img.decode().catch(function () {});  // decode up front so the first hover shows the figure at once
   function place(a) {
     var r = a.getBoundingClientRect(), c = col.getBoundingClientRect();
-    var w = card.offsetWidth, h = card.offsetHeight, pad = 16, gap = 32;
-    var left, top;
-    if (window.innerWidth - c.right >= w + gap + pad) {
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight, pad = 16, gap = 32;
+    var room = vw - c.right - gap - pad;   // empty margin to the right of the paper list
+    var w, left, top;
+    if (room >= 240) {                      // wide screens: in the margin, level with the title
+      w = Math.min(384, room);
       left = c.right + gap;
       top = r.top - 6;
-    } else {
-      left = c.right - w;
-      top = r.bottom + 12;
-      if (top + h > window.innerHeight - pad && r.top - h - 12 >= pad) top = r.top - h - 12;
+    } else {                                // laptops: far right, just below the title line, clear of the title
+      w = Math.min(300, vw - 2 * pad);
+      left = vw - pad - w;
+      top = r.bottom + 10;
     }
+    card.style.width = w + 'px';
+    var h = card.offsetHeight;
+    top = Math.max(pad, Math.min(top, vh - h - pad));
     card.style.left = Math.round(left + window.scrollX) + 'px';
     card.style.top = Math.round(top + window.scrollY) + 'px';
   }
