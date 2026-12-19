@@ -352,8 +352,8 @@ footer {
 
     <h3 class="group">Work in Progress</h3>
     <ul class="papers">
-      <li class="paper">
-        <p class="paper-title">Global Imbalances and the Incidence of Currency Interventions (<i>JMP</i>)</p>
+      <li class="paper live">
+        <p class="paper-title"><span data-preview="fig-global-imbalances.png">Global Imbalances and the Incidence of Currency Interventions (<i>JMP</i>)</span></p>
         <p class="paper-meta"><span>with Kevin Yin</span></p>
       </li>
       <li class="paper live has-abs">
@@ -429,7 +429,15 @@ footer {
     card.style.left = Math.round(left + window.scrollX) + 'px';
     card.style.top = Math.round(top + window.scrollY) + 'px';
   }
+  var loaded = {};
   document.querySelectorAll('[data-preview]').forEach(function (a) {
+    var src = a.dataset.preview;
+    if (fine.matches && !loaded[src]) {      // fetch and decode every figure up front, so swapping is instant
+      var pre = new Image();
+      pre.src = src;
+      if (pre.decode) pre.decode().catch(function () {});
+      loaded[src] = pre;
+    }
     a.addEventListener('mouseenter', function () {
       if (!fine.matches) return;
       if (img.getAttribute('src') !== a.dataset.preview) img.src = a.dataset.preview;
