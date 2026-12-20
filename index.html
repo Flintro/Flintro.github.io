@@ -448,10 +448,17 @@ footer {
 </script>
 <script>
   /* Google Analytics: live site only, so local previews aren't counted.
-     PDF downloads and outbound clicks (SSRN, CEGA, arXiv) are logged by GA4 enhanced measurement. */
+     PDF downloads and outbound clicks (SSRN, CEGA, arXiv) are logged by GA4 enhanced measurement.
+     Owner opt-out: visit /?notrack once per browser to stop counting it; /?track undoes that. */
   (function () {
     var GA_ID = 'G-FP1MF1W2HY';
     if (location.hostname !== 'flintro.github.io') return;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has('notrack')) localStorage.setItem('notrack', '1');
+      if (q.has('track')) localStorage.removeItem('notrack');
+      if (localStorage.getItem('notrack')) return;
+    } catch (e) {}
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
