@@ -222,31 +222,29 @@ a:focus-visible, button:focus-visible {
 }
 .paper-meta + .paper-meta { margin-top: .2rem; }
 
-/* Abstracts open in place: the row (or the plus sign at the end of its title) expands the text smoothly */
+/* Abstracts open in place: the row (or the toggle at its foot) expands the text smoothly */
 .has-abs { cursor: pointer; }
-.has-abs .paper-title { padding-right: 2rem; }
 .has-abs a { cursor: pointer; }
 .abs-toggle {
   appearance: none;
   border: 0;
   background: none;
+  margin: .2rem 0 0;
   padding: 0;
   font: inherit;
+  font-size: 1.025rem;
   color: var(--muted);
   cursor: pointer;
-  position: absolute;
-  top: 1.15rem; right: 0;
-  width: 1.6rem;
-  height: 1.75rem;               /* one line of the title */
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  gap: .45em;
   transition: color .2s ease;
 }
+.abs-toggle .box { display: inline-flex; align-items: center; gap: .12em; }
 .abs-toggle .pm {
   position: relative;
-  width: .8rem;
-  height: .8rem;
+  width: .62em;
+  height: .62em;
   flex: none;
 }
 .abs-toggle .pm::before,
@@ -347,9 +345,9 @@ footer {
     <ul class="papers">
       <li class="paper live has-abs">
         <p class="paper-title"><a href="PDAG_FO_TC.pdf" target="_blank" rel="noopener" data-preview="fig-premature-deindustrialization.png">Premature Deindustrialization and the Agricultural Productivity Gap</a></p>
-        <button class="abs-toggle" type="button" aria-label="Abstract" aria-expanded="false" aria-controls="abs-pdag"><span class="pm" aria-hidden="true"></span></button>
         <p class="paper-meta"><span>with <a href="https://timcejka.com/" target="_blank" rel="noopener">Tim Cejka</a> (Under review)</span></p>
         <p class="paper-meta"><span><a href="https://escholarship.org/uc/item/2tt8g8h3" target="_blank" rel="noopener">CEGA Working Paper Version</a></span><span><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7608560" target="_blank" rel="noopener">SSRN</a></span></p>
+        <button class="abs-toggle" type="button" aria-expanded="false" aria-controls="abs-pdag"><span class="box" aria-hidden="true">[<span class="pm"></span>]</span>Abstract</button>
         <div class="abstract" id="abs-pdag"><div>
           <p>Why does manufacturing employment in emerging markets peak at half the levels advanced economies reached? We investigate this question through a quantitative trade model with structural change and rural-to-urban migration. Emerging markets have a comparative advantage in manufacturing, so trade alone should make them industrialize more, not less. Instead, we show that what holds them back are large rural-urban labor market wedges, which reflect migration frictions or skill barriers. We estimate the wedges from wage gaps and net migration. Without these wedges, the manufacturing employment share in emerging markets would peak roughly 11 percentage points higher.</p>
         </div></div>
@@ -364,17 +362,17 @@ footer {
       </li>
       <li class="paper live has-abs">
         <p class="paper-title">Technology Stealing and International Technology Diffusion</p>
-        <button class="abs-toggle" type="button" aria-label="Abstract" aria-expanded="false" aria-controls="abs-tech"><span class="pm" aria-hidden="true"></span></button>
         <p class="paper-meta"><span>with Nick Cao</span></p>
+        <button class="abs-toggle" type="button" aria-expanded="false" aria-controls="abs-tech"><span class="box" aria-hidden="true">[<span class="pm"></span>]</span>Abstract</button>
         <div class="abstract" id="abs-tech"><div>
           <p>Production technologies differ enormously across countries. Given that wages are lower in poor countries, it is puzzling that international technology diffusion occurs so slowly. We develop a model of the speed of technology diffusion consistent with this phenomenon: although firms want to transfer production technology abroad to enjoy lower wages, doing so exposes them to the risk of foreign competitors imitating or stealing their technology. Critically, foreign governments cannot credibly commit ex ante to prevent technology stealing. In an optimal-contracting framework, slow technology transfers incentivize foreign governments to limit the rate of stealing by back-loading promises of future transfers. However, in the long run, once the firm has no technology left to transfer, its foreign competitors steal its technology, abetted by their government. Firms prefer higher short-run profits from producing abroad at lower wages over maintaining their long-run technological lead. Quantitatively, the model generates slow international technology diffusion but eventual catch-up over multiple decades.</p>
         </div></div>
       </li>
       <li class="paper live has-abs">
         <p class="paper-title">International Structural Change with Financial Frictions</p>
-        <button class="abs-toggle" type="button" aria-label="Abstract" aria-expanded="false" aria-controls="abs-steg"><span class="pm" aria-hidden="true"></span></button>
         <p class="paper-meta"><span>with Tomas Tapak</span></p>
         <p class="paper-meta"><span><a href="FO_TT_STEG_Proposal.pdf" target="_blank" rel="noopener">STEG Proposal (Dec 2025)</a></span></p>
+        <button class="abs-toggle" type="button" aria-expanded="false" aria-controls="abs-steg"><span class="box" aria-hidden="true">[<span class="pm"></span>]</span>Abstract</button>
         <div class="abstract" id="abs-steg"><div>
           <p>Standard trade theory suggests a positive agricultural price shock should increase the labour supplied to agriculture. But the opposite appears true in data. We posit that macroeconomic price shocks can generate windfalls, allowing farmers to pay fixed migration costs. This resolves the apparent puzzle that positive macroeconomic shocks lead to exit, and identifies a novel channel connecting trade shocks to structural transformation. We develop a heterogeneous agent spatial development model calibrated to Kenya that can rationalize this fact and measure this channel.</p>
         </div></div>
